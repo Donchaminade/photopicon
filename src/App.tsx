@@ -12,18 +12,18 @@ const SplashScreen = ({ onComplete }: { onComplete: () => void, key?: string }) 
     >
       {/* Premium Ambient Background */}
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(30,58,138,0.15)_0%,rgba(2,6,23,1)_100%)]" />
-      
+
       {/* Animated glowing orbs in background */}
-      <motion.div 
-        animate={{ 
+      <motion.div
+        animate={{
           scale: [1, 1.2, 1],
           opacity: [0.3, 0.5, 0.3],
         }}
         transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
         className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] bg-blue-600/20 blur-[100px] rounded-full"
       />
-      <motion.div 
-        animate={{ 
+      <motion.div
+        animate={{
           scale: [1, 1.5, 1],
           opacity: [0.2, 0.4, 0.2],
         }}
@@ -40,18 +40,18 @@ const SplashScreen = ({ onComplete }: { onComplete: () => void, key?: string }) 
           className="relative w-48 h-48 flex items-center justify-center"
         >
           {/* Rotating dashed ring */}
-          <motion.div 
+          <motion.div
             animate={{ rotate: 360 }}
             transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
             className="absolute inset-0 rounded-full border-2 border-dashed border-blue-500/30"
           />
           {/* Inner solid glowing ring */}
-          <motion.div 
+          <motion.div
             animate={{ scale: [1, 1.05, 1] }}
             transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
             className="absolute inset-4 rounded-full border border-blue-400/20 shadow-[0_0_30px_rgba(59,130,246,0.2)]"
           />
-          
+
           <img src="/logo.png" alt="PICON" className="w-24 h-24 object-contain relative z-10 drop-shadow-2xl" />
         </motion.div>
 
@@ -82,7 +82,7 @@ const SplashScreen = ({ onComplete }: { onComplete: () => void, key?: string }) 
       >
         <div className="flex items-center gap-3 font-bold uppercase tracking-[0.3em] text-xs">
           <div className="w-2 h-2 rounded-full bg-blue-500 animate-pulse shadow-[0_0_10px_rgba(59,130,246,0.8)]" />
-          Laboratoire Photo Premium
+          Laboratoire Digital au Togo
         </div>
       </motion.div>
     </motion.div>
@@ -213,7 +213,7 @@ const Hero = () => {
         >
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-orange-100 dark:bg-orange-900/40 text-orange-600 dark:text-orange-300 text-xs font-bold mb-8 uppercase tracking-widest shadow-sm">
             <span className="w-2 h-2 rounded-full bg-orange-500 animate-ping"></span>
-            Nouveau : Tirage Fine Art disponible
+
           </div>
           <h1 className="text-5xl md:text-8xl font-black tracking-tighter text-blue-950 dark:text-white leading-[0.9] mb-8">
             Vos photos, <br />
@@ -221,7 +221,7 @@ const Hero = () => {
             livrées chez vous.
           </h1>
           <p className="text-lg md:text-xl text-blue-900/70 dark:text-blue-200/60 max-w-lg mx-auto lg:mx-0 mb-10 leading-relaxed font-medium text-center lg:text-left">
-            PICON, votre laboratoire photo au Togo, s'invite dans votre poche. Chargez vos photos, commandez en un clic et recevez vos tirages sans quitter votre domicile.
+            PICON, votre laboratoire digital au Togo, s'invite dans votre poche. Chargez vos photos, commandez en un clic et recevez vos tirages sans quitter votre domicile.
           </p>
           <div className="flex flex-col items-center lg:items-start gap-6">
             <div className="flex flex-col sm:flex-row flex-wrap gap-4 justify-center lg:justify-start">
@@ -960,10 +960,10 @@ export default function App() {
                   <img src="https://ai-image-editor-wasabi-bucket-prod-cdn.phot.ai/initialinitialLoadAssets/logos/VISA.webp" alt="VISA" className="h-6" />
                   <span className="font-black text-[#005C9E] dark:text-[#FF7900]">   Card</span>
                 </motion.div>
-                <motion.div whileHover={{ y: -5, scale: 1.05 }} className="px-6 py-4 bg-white dark:bg-slate-800 rounded-2xl shadow-xl border border-slate-100 dark:border-slate-700 flex items-center justify-center h-[74px] w-32">
+                {/* <motion.div whileHover={{ y: -5, scale: 1.05 }} className="px-6 py-4 bg-white dark:bg-slate-800 rounded-2xl shadow-xl border border-slate-100 dark:border-slate-700 flex items-center justify-center h-[74px] w-32">
                   <img src="https://w7.pngwing.com/pngs/598/890/png-transparent-mastercard-icon.png" alt="Mastercard" className="h-8" />
                   <span className="font-black text-[#005C9E] dark:text-[#FF7900]">  Mastercard</span>
-                </motion.div>
+                </motion.div> */}
               </div>
             </motion.div>
           </div>
