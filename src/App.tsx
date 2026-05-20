@@ -882,14 +882,14 @@ const Footer = ({
               <li><a href="#features" onClick={(e) => handleAnchorClick(e, "features")} className="hover:text-black dark:hover:text-white">Fonctionnalités</a></li>
               <li><a href="#how-it-works" onClick={(e) => handleAnchorClick(e, "how-it-works")} className="hover:text-black dark:hover:text-white">Comment ça marche</a></li>
               <li><a href="#testimonials" className="hidden" onClick={(e) => handleAnchorClick(e, "testimonials")}>Avis Clients</a></li>
-              <li><a href="#" className="hover:text-black dark:hover:text-white">Presse</a></li>
+              {/* <li><a href="#" className="hover:text-black dark:hover:text-white">Presse</a></li> */}
             </ul>
           </div>
           <div>
             <h4 className="font-bold mb-6 uppercase text-xs tracking-widest text-slate-400">Support</h4>
             <ul className="flex flex-col gap-4 text-sm text-slate-600 dark:text-slate-400 font-medium">
               <li><a href="#contact" onClick={(e) => handleAnchorClick(e, "contact")} className="hover:text-black dark:hover:text-white">Aide & Contact</a></li>
-              <li><a href="#" className="hover:text-black dark:hover:text-white">Suivi de commande</a></li>
+              {/* <li><a href="#" className="hover:text-black dark:hover:text-white">Suivi de commande</a></li> */}
               <li><button onClick={() => { setCurrentPage('cgu_cgv'); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="hover:text-black dark:hover:text-white transition-colors cursor-pointer text-left w-full">CGU / CGV</button></li>
               <li><button onClick={() => { setCurrentPage('confidentialite'); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="hover:text-black dark:hover:text-white transition-colors cursor-pointer text-left w-full">Confidentialité</button></li>
             </ul>
@@ -897,7 +897,7 @@ const Footer = ({
         </div>
         <div className="pt-8 border-t border-slate-100 dark:border-slate-800 flex flex-col md:flex-row justify-between items-center text-xs text-slate-400 group">
           <p>© 2026 PICON Labs Togo. Tous droits réservés.</p>
-          <p className="mt-4 md:mt-0 font-medium tracking-tighter hover:text-black dark:hover:text-white transition-colors cursor-default">LE LABORATOIRE PHOTO N°1 AU TOGO</p>
+          <p className="mt-4 md:mt-0 font-medium tracking-tighter hover:text-black dark:hover:text-white transition-colors cursor-default">LE LABORATOIRE DIGITAL N°1 AU TOGO</p>
         </div>
       </div>
     </footer>
@@ -1007,7 +1007,7 @@ export default function App() {
                     <h2 className="text-3xl md:text-6xl font-black tracking-tighter text-blue-950 dark:text-white mb-6 leading-none">
                       Payez comme <br /><span className="text-orange-500">vous voulez</span>.
                     </h2>
-                    <p className="text-blue-900/70 dark:text-blue-300/60 text-lg md:text-xl font-medium leading-relaxed text-justify md:text-center lg:text-left">
+                    <p className="text-blue-900/70 dark:text-blue-300/60 text-lg md:text-xl font-medium leading-relaxed text-left md:text-center lg:text-left">
                       Nous acceptons toutes les solutions de paiement locales : <span className="font-bold underline decoration-orange-400">Mixx by Yas</span>, <span className="font-bold underline decoration-orange-400">Moov Money (Flooz)</span> et cartes bancaires. Sécurisé, rapide, flexible.
                     </p>
                   </div>
@@ -1055,7 +1055,7 @@ export default function App() {
 
                   <div className="relative z-10 max-w-xl text-white text-center md:text-left">
                     <h2 className="text-4xl md:text-7xl font-black tracking-tighter mb-8 leading-[0.9]">Prêt à imprimer vos <br />meilleures <span className="text-blue-200">histoires</span> ?</h2>
-                    <p className="text-blue-50 text-lg md:text-xl mb-12 font-medium opacity-90 leading-relaxed text-justify md:text-left">Téléchargez l'application dès aujourd'hui et recevez 5 tirages de bienvenue offerts pour votre première commande.</p>
+                    <p className="text-blue-50 text-lg md:text-xl mb-12 font-medium opacity-90 leading-relaxed text-left">Téléchargez l'application dès aujourd'hui et recevez 5 tirages de bienvenue offerts pour votre première commande.</p>
                     <div className="flex flex-col sm:flex-row flex-wrap gap-6 justify-center md:justify-start">
                       <button
                         onClick={handleAppStoreClick}

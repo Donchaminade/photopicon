@@ -116,7 +116,7 @@ export default function Confidentialite({ onBackToHome }: ConfidentialiteProps) 
                   {section.title}
                 </h2>
               </div>
-              <p className="text-slate-600 dark:text-slate-300 font-medium leading-relaxed text-justify">
+              <p className="text-slate-600 dark:text-slate-300 font-medium leading-relaxed text-left">
                 {section.content}
               </p>
             </motion.div>

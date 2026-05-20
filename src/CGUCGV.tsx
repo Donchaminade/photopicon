@@ -30,7 +30,7 @@ export default function CGUCGV({ onBackToHome }: CGUCGVProps) {
       id: "upload-rights",
       icon: <ShieldCheck className="w-6 h-6 text-orange-500" />,
       title: "4. Propriété Intellectuelle & Contenu Chargé",
-      content: "L'utilisateur garantit être le titulaire exclusif des droits d'auteur ou disposer de toutes les autorisations requises pour les photographies qu'il charge dans l'application PICON. PICON décline toute responsabilité en cas de litige relatif aux droits d'auteur des images fournies. De plus, il est strictement interdit de charger des fichiers au contenu à caractère illégal, diffamatoire, violent, pornographique ou portant atteinte à l'ordre public. PICON se réserve le droit de refuser l'impression de tout fichier jugé non conforme à cette charte déontologique."
+      content: "L'utilisateur garantit être le titulaire exclusif des droits d'auteur ou disposer de toutes les autorisations requises pour les photographies qu'il charge dans l'application PICON. PHOTO PICON décline toute responsabilité en cas de litige relatif aux droits d'auteur des images fournies. De plus, il est strictement interdit de charger des fichiers au contenu à caractère illégal, diffamatoire, violent, pornographique ou portant atteinte à l'ordre public. PHOTO PICON se réserve le droit de refuser l'impression de tout fichier jugé non conforme à cette charte déontologique."
     },
     {
       id: "delivery",
@@ -116,7 +116,7 @@ export default function CGUCGV({ onBackToHome }: CGUCGVProps) {
                   {section.title}
                 </h2>
               </div>
-              <p className="text-slate-600 dark:text-slate-300 font-medium leading-relaxed text-justify">
+              <p className="text-slate-600 dark:text-slate-300 font-medium leading-relaxed text-left">
                 {section.content}
               </p>
             </motion.div>
