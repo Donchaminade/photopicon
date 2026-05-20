@@ -143,7 +143,7 @@ const Navbar = ({
 
         {/* Desktop Nav */}
         <div className="hidden md:flex items-center gap-8 text-sm font-medium">
-          <a href="#features" onClick={(e) => handleNavClick(e, "features")} className="hover:text-blue-500 transition-colors">Features</a>
+          <a href="#features" onClick={(e) => handleNavClick(e, "features")} className="hover:text-blue-500 transition-colors">Fonctionnalités</a>
           <a href="#how-it-works" onClick={(e) => handleNavClick(e, "how-it-works")} className="hover:text-blue-500 transition-colors">Comment ça marche</a>
           <a href="#pricing" onClick={(e) => handleNavClick(e, "pricing")} className="hover:text-blue-500 transition-colors">Dimensions & Prix</a>
           <a href="#contact" onClick={(e) => handleNavClick(e, "contact")} className="hover:text-blue-500 transition-colors">Contact</a>
