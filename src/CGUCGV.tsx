@@ -36,7 +36,7 @@ export default function CGUCGV({ onBackToHome }: CGUCGVProps) {
       id: "delivery",
       icon: <ChevronRight className="w-6 h-6 text-blue-500" />,
       title: "5. Impression, Délais & Livraison",
-      content: "PICON apporte le plus grand soin à la sélection de ses supports d'impression. Toutefois, en raison des variations de réglages d'écran, de légères différences de teintes ou de recadrage peuvent survenir et ne peuvent constituer un motif de réclamation. La livraison est effectuée à l'adresse fournie par l'utilisateur au Togo dans les délais indicatifs communiqués lors de la commande (généralement sous 24 à 48 heures ouvrées à Lomé). PICON ne saurait être tenu responsable des retards imputables aux services de livraison tiers ou à l'absence de l'utilisateur lors du passage du livreur."
+      content: "PICON apporte le plus grand soin à la sélection de ses supports d'impression. Toutefois, en raison des variations de réglages d'écran, de légères différences de teintes ou de recadrage peuvent survenir et ne peuvent constituer un motif de réclamation. La livraison est effectuée à l'adresse fournie par l'utilisateur au Togo dans les délais indicatifs communiqués lors de la commande (généralement sous 24 à 48 heures ouvrées à Lomé). PHOTO PICON ne saurait être tenu responsable des retards imputables aux services de livraison tiers ou à l'absence de l'utilisateur lors du passage du livreur."
     },
     {
       id: "returns",
