@@ -244,21 +244,7 @@ const Hero = () => {
                 </button>
               </div>
             </div>
-            {/* <div className="flex -space-x-3 items-center ml-2">
-              {[1, 2, 3, 4].map(i => (
-                <motion.div
-                  key={i}
-                  initial={{ opacity: 0, scale: 0.5 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ delay: 0.5 + i * 0.1 }}
-                  whileHover={{ y: -8, scale: 1.1, zIndex: 20 }}
-                  className="w-12 h-12 rounded-full border-4 border-white dark:border-slate-900 overflow-hidden bg-blue-100 dark:bg-blue-800 cursor-pointer shadow-lg"
-                >
-                  <img src={`https://i.pravatar.cc/100?img=${i + 20}`} alt="User" referrerPolicy="no-referrer" />
-                </motion.div>
-              ))}
-              <span className="ml-6 text-sm font-bold text-blue-900/60 dark:text-blue-400 tracking-tight">+12k utilisateurs ravis</span>
-            </div> */}
+
           </div>
         </motion.div>
 
