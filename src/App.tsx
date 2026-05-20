@@ -1,6 +1,8 @@
 import { motion, useScroll, useTransform, useSpring, AnimatePresence } from "motion/react";
 import { Camera, Image as ImageIcon, Smartphone, Zap, CheckCircle2, ChevronRight, Menu, X, Instagram, Facebook, Mail, Sun, Moon, ArrowLeft, ArrowRight, Phone, MapPin, Send } from "lucide-react";
-import { useState, useEffect, useRef, FormEvent } from "react";
+import React, { useState, useEffect, useRef, FormEvent } from "react";
+import CGUCGV from "./CGUCGV";
+import Confidentialite from "./Confidentialite";
 
 // Components
 const SplashScreen = ({ onComplete }: { onComplete: () => void, key?: string }) => {
@@ -89,7 +91,17 @@ const SplashScreen = ({ onComplete }: { onComplete: () => void, key?: string }) 
   );
 };
 
-const Navbar = ({ darkMode, toggleDarkMode }: { darkMode: boolean, toggleDarkMode: () => void }) => {
+const Navbar = ({
+  darkMode,
+  toggleDarkMode,
+  currentPage,
+  setCurrentPage
+}: {
+  darkMode: boolean;
+  toggleDarkMode: () => void;
+  currentPage: 'home' | 'cgu_cgv' | 'confidentialite';
+  setCurrentPage: (page: 'home' | 'cgu_cgv' | 'confidentialite') => void;
+}) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -99,34 +111,53 @@ const Navbar = ({ darkMode, toggleDarkMode }: { darkMode: boolean, toggleDarkMod
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, targetId: string) => {
+    e.preventDefault();
+    setCurrentPage('home');
+    setMobileMenuOpen(false);
+    setTimeout(() => {
+      const el = document.getElementById(targetId);
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth" });
+      }
+    }, currentPage === 'home' ? 0 : 150);
+  };
+
+  const handleLogoClick = () => {
+    setCurrentPage('home');
+    setMobileMenuOpen(false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   return (
     <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled ? "bg-white/80 dark:bg-blue-950/80 backdrop-blur-md shadow-sm py-4" : "bg-transparent py-6"}`}>
       <div className="max-w-7xl mx-auto px-6 flex justify-between items-center text-blue-900 dark:text-white">
         <motion.div
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
-          className="flex items-center gap-2 font-bold text-xl tracking-tighter"
+          onClick={handleLogoClick}
+          className="flex items-center gap-2 font-bold text-xl tracking-tighter cursor-pointer"
         >
           <img src="/logo.png" alt="PICON" className="h-10 w-auto" />
         </motion.div>
 
         {/* Desktop Nav */}
         <div className="hidden md:flex items-center gap-8 text-sm font-medium">
-          <a href="#features" className="hover:text-blue-500 transition-colors">Features</a>
-          <a href="#how-it-works" className="hover:text-blue-500 transition-colors">Comment ça marche</a>
-          <a href="#pricing" className="hover:text-blue-500 transition-colors">Dimensions & Prix</a>
-          <a href="#contact" className="hover:text-blue-500 transition-colors">Contact</a>
+          <a href="#features" onClick={(e) => handleNavClick(e, "features")} className="hover:text-blue-500 transition-colors">Features</a>
+          <a href="#how-it-works" onClick={(e) => handleNavClick(e, "how-it-works")} className="hover:text-blue-500 transition-colors">Comment ça marche</a>
+          <a href="#pricing" onClick={(e) => handleNavClick(e, "pricing")} className="hover:text-blue-500 transition-colors">Dimensions & Prix</a>
+          <a href="#contact" onClick={(e) => handleNavClick(e, "contact")} className="hover:text-blue-500 transition-colors">Contact</a>
           <a href="#testimonials" className="hidden">Avis</a>
 
           <button
             onClick={toggleDarkMode}
-            className="p-2 rounded-full hover:bg-blue-50 dark:hover:bg-blue-900/50 transition-colors"
+            className="p-2 rounded-full hover:bg-blue-50 dark:hover:bg-blue-900/50 transition-colors cursor-pointer"
             aria-label="Toggle theme"
           >
             {darkMode ? <Sun className="w-5 h-5 text-yellow-400" /> : <Moon className="w-5 h-5 text-blue-600" />}
           </button>
 
-          <a href="#cta" className="bg-blue-600 text-white px-6 py-2.5 rounded-full hover:bg-blue-700 transition-all active:scale-95 shadow-lg shadow-blue-200 dark:shadow-none">
+          <a href="#cta" onClick={(e) => handleNavClick(e, "cta")} className="bg-blue-600 text-white px-6 py-2.5 rounded-full hover:bg-blue-700 transition-all active:scale-95 shadow-lg shadow-blue-200 dark:shadow-none">
             Télécharger
           </a>
         </div>
@@ -135,7 +166,7 @@ const Navbar = ({ darkMode, toggleDarkMode }: { darkMode: boolean, toggleDarkMod
         <div className="flex items-center gap-4 md:hidden">
           <button
             onClick={toggleDarkMode}
-            className="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+            className="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
           >
             {darkMode ? <Sun className="w-5 h-5 text-yellow-400" /> : <Moon className="w-5 h-5 text-slate-600" />}
           </button>
@@ -152,12 +183,12 @@ const Navbar = ({ darkMode, toggleDarkMode }: { darkMode: boolean, toggleDarkMod
           animate={{ opacity: 1, y: 0 }}
           className="md:hidden absolute top-full left-0 right-0 bg-white dark:bg-slate-900 border-b border-slate-100 dark:border-slate-800 p-6 flex flex-col gap-4 text-center font-medium shadow-xl dark:text-white"
         >
-          <a href="#features" onClick={() => setMobileMenuOpen(false)}>Features</a>
-          <a href="#how-it-works" onClick={() => setMobileMenuOpen(false)}>Comment ça marche</a>
-          <a href="#pricing" onClick={() => setMobileMenuOpen(false)}>Dimensions & Prix</a>
-          <a href="#contact" onClick={() => setMobileMenuOpen(false)}>Contact</a>
-          <a href="#testimonials" className="hidden" onClick={() => setMobileMenuOpen(false)}>Avis</a>
-          <a href="#cta" onClick={() => setMobileMenuOpen(false)} className="bg-black dark:bg-white dark:text-black text-white px-6 py-3 rounded-full">Télécharger l'App</a>
+          <a href="#features" onClick={(e) => handleNavClick(e, "features")}>Features</a>
+          <a href="#how-it-works" onClick={(e) => handleNavClick(e, "how-it-works")}>Comment ça marche</a>
+          <a href="#pricing" onClick={(e) => handleNavClick(e, "pricing")}>Dimensions & Prix</a>
+          <a href="#contact" onClick={(e) => handleNavClick(e, "contact")}>Contact</a>
+          <a href="#testimonials" className="hidden" onClick={(e) => handleNavClick(e, "testimonials")}>Avis</a>
+          <a href="#cta" onClick={(e) => handleNavClick(e, "cta")} className="bg-black dark:bg-white dark:text-black text-white px-6 py-3 rounded-full">Télécharger l'App</a>
         </motion.div>
       )}
     </nav>
@@ -804,16 +835,41 @@ const ContactSection = () => {
   );
 };
 
-const Footer = () => {
+const Footer = ({
+  currentPage,
+  setCurrentPage
+}: {
+  currentPage: 'home' | 'cgu_cgv' | 'confidentialite';
+  setCurrentPage: (page: 'home' | 'cgu_cgv' | 'confidentialite') => void;
+}) => {
+  const handleLogoClick = () => {
+    setCurrentPage('home');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleAnchorClick = (e: React.MouseEvent<HTMLAnchorElement | HTMLButtonElement>, targetId: string) => {
+    e.preventDefault();
+    setCurrentPage('home');
+    setTimeout(() => {
+      const el = document.getElementById(targetId);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth' });
+      }
+    }, currentPage === 'home' ? 0 : 150);
+  };
+
   return (
     <footer className="bg-white dark:bg-slate-950 border-t border-slate-100 dark:border-slate-800 py-16">
       <div className="max-w-7xl mx-auto px-6">
         <div className="grid md:grid-cols-4 gap-12 mb-12 text-center md:text-left">
           <div className="md:col-span-2 flex flex-col items-center md:items-start text-center md:text-left">
-            <div className="flex items-center gap-2 font-bold text-xl tracking-tighter mb-6 dark:text-white justify-center md:justify-start">
+            <div
+              onClick={handleLogoClick}
+              className="flex items-center gap-2 font-bold text-xl tracking-tighter mb-6 dark:text-white justify-center md:justify-start cursor-pointer"
+            >
               <img src="/logo.png" alt="PICON" className="h-10 w-auto" />
             </div>
-            <p className="text-slate-500 dark:text-slate-400 max-w-sm mb-6 font-light text-center md:text-left">Le laboratoire photo leader au Togo, réinventé pour le mobile. Livraison à domicile de vos plus beaux souvenirs.</p>
+            <p className="text-slate-500 dark:text-slate-400 max-w-sm mb-6 font-light text-center md:text-left">Le laboratoire digital de photo  au Togo, réinventé pour le mobile. Livraison à domicile de vos plus beaux souvenirs.</p>
             <div className="flex gap-4 justify-center md:justify-start">
               <a href="#" className="w-10 h-10 rounded-full border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-400 hover:bg-black dark:hover:bg-white hover:text-white dark:hover:text-black transition-all"><Instagram className="w-4 h-4" /></a>
               <a href="#" className="w-10 h-10 rounded-full border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-400 hover:bg-black dark:hover:bg-white hover:text-white dark:hover:text-black transition-all"><Facebook className="w-4 h-4" /></a>
@@ -823,23 +879,23 @@ const Footer = () => {
           <div>
             <h4 className="font-bold mb-6 uppercase text-xs tracking-widest text-slate-400">Navigation</h4>
             <ul className="flex flex-col gap-4 text-sm text-slate-600 dark:text-slate-400 font-medium">
-              <li><a href="#features" className="hover:text-black dark:hover:text-white">Fonctionnalités</a></li>
-              <li><a href="#how-it-works" className="hover:text-black dark:hover:text-white">Comment ça marche</a></li>
-              <li><a href="#testimonials" className="hover:text-black dark:hover:text-white">Avis Clients</a></li>
+              <li><a href="#features" onClick={(e) => handleAnchorClick(e, "features")} className="hover:text-black dark:hover:text-white">Fonctionnalités</a></li>
+              <li><a href="#how-it-works" onClick={(e) => handleAnchorClick(e, "how-it-works")} className="hover:text-black dark:hover:text-white">Comment ça marche</a></li>
+              <li><a href="#testimonials" className="hidden" onClick={(e) => handleAnchorClick(e, "testimonials")}>Avis Clients</a></li>
               <li><a href="#" className="hover:text-black dark:hover:text-white">Presse</a></li>
             </ul>
           </div>
           <div>
             <h4 className="font-bold mb-6 uppercase text-xs tracking-widest text-slate-400">Support</h4>
             <ul className="flex flex-col gap-4 text-sm text-slate-600 dark:text-slate-400 font-medium">
-              <li><a href="#" className="hover:text-black dark:hover:text-white">Aide & Contact</a></li>
+              <li><a href="#contact" onClick={(e) => handleAnchorClick(e, "contact")} className="hover:text-black dark:hover:text-white">Aide & Contact</a></li>
               <li><a href="#" className="hover:text-black dark:hover:text-white">Suivi de commande</a></li>
-              <li><a href="#" className="hover:text-black dark:hover:text-white">CGU / CGV</a></li>
-              <li><a href="#" className="hover:text-black dark:hover:text-white">Confidentialité</a></li>
+              <li><button onClick={() => { setCurrentPage('cgu_cgv'); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="hover:text-black dark:hover:text-white transition-colors cursor-pointer text-left w-full">CGU / CGV</button></li>
+              <li><button onClick={() => { setCurrentPage('confidentialite'); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="hover:text-black dark:hover:text-white transition-colors cursor-pointer text-left w-full">Confidentialité</button></li>
             </ul>
           </div>
         </div>
-        <div className="pt-8 border-t border-slate-100 dark:border-slate-800 flex flex-col md:row justify-between items-center text-xs text-slate-400 group">
+        <div className="pt-8 border-t border-slate-100 dark:border-slate-800 flex flex-col md:flex-row justify-between items-center text-xs text-slate-400 group">
           <p>© 2026 PICON Labs Togo. Tous droits réservés.</p>
           <p className="mt-4 md:mt-0 font-medium tracking-tighter hover:text-black dark:hover:text-white transition-colors cursor-default">LE LABORATOIRE PHOTO N°1 AU TOGO</p>
         </div>
@@ -850,6 +906,7 @@ const Footer = () => {
 
 export default function App() {
   const [loading, setLoading] = useState(true);
+  const [currentPage, setCurrentPage] = useState<'home' | 'cgu_cgv' | 'confidentialite'>('home');
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -894,7 +951,7 @@ export default function App() {
         {loading && <SplashScreen key="splash" onComplete={() => setLoading(false)} />}
       </AnimatePresence>
 
-      <Navbar darkMode={darkMode} toggleDarkMode={toggleDarkMode} />
+      <Navbar darkMode={darkMode} toggleDarkMode={toggleDarkMode} currentPage={currentPage} setCurrentPage={setCurrentPage} />
 
       <AnimatePresence>
         {showAppStoreMsg && (
@@ -902,7 +959,7 @@ export default function App() {
             initial={{ opacity: 0, y: -50, x: "-50%" }}
             animate={{ opacity: 1, y: 100, x: "-50%" }}
             exit={{ opacity: 0, y: -50, x: "-50%" }}
-            className="fixed top-0 left-1/2 z-[100] bg-orange-600 text-white px-8 py-4 rounded-2xl font-black shadow-2xl flex items-center gap-3 border-2 border-orange-400/30 backdrop-blur-xl"
+            className="fixed top-0 left-1/2 z-[100] bg-orange-600 text-white px-8 py-4 rounded-2xl font-black shadow-2xl flex items-center gap-3 border-2 border-orange-400/30 backdrop-blur-xl animate-bounce"
           >
             <Zap className="w-6 h-6 animate-pulse" />
             <p className="tracking-tight">Bientôt Disponible sur iOS !</p>
@@ -910,137 +967,151 @@ export default function App() {
         )}
       </AnimatePresence>
 
-      <main>
-        <Hero />
-        <Features />
+      <AnimatePresence mode="wait">
+        {currentPage === 'home' && (
+          <motion.main
+            key="home"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3 }}
+          >
+            <Hero />
+            <Features />
 
-        {/* Decor Wave */}
-        <div className="bg-white dark:bg-slate-900 overflow-hidden leading-[0]">
-          <svg viewBox="0 0 1440 120" className="w-full fill-blue-950 dark:fill-black"><path d="M0,32L120,42.7C240,53,480,75,720,74.7C960,75,1200,53,1320,42.7L1440,32L1440,120L1320,120C1200,120,960,120,720,120C480,120,240,120,120,120L0,120Z"></path></svg>
-        </div>
+            {/* Decor Wave */}
+            <div className="bg-white dark:bg-slate-900 overflow-hidden leading-[0]">
+              <svg viewBox="0 0 1440 120" className="w-full fill-blue-950 dark:fill-black"><path d="M0,32L120,42.7C240,53,480,75,720,74.7C960,75,1200,53,1320,42.7L1440,32L1440,120L1320,120C1200,120,960,120,720,120C480,120,240,120,120,120L0,120Z"></path></svg>
+            </div>
 
-        <HowItWorks />
-        <PricingSection />
+            <HowItWorks />
+            <PricingSection />
 
-        {/* Payment Section */}
-        <section className="py-24 bg-white dark:bg-slate-900 overflow-hidden">
-          <div className="max-w-7xl mx-auto px-6">
-            <motion.div
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="relative p-12 md:p-20 rounded-[4rem] bg-orange-50/50 dark:bg-orange-950/10 border-2 border-orange-100 dark:border-orange-900/20 flex flex-col lg:flex-row items-center justify-between gap-12 overflow-hidden"
-            >
-              {/* Decorative elements */}
-              <div className="absolute top-0 right-0 w-64 h-64 bg-orange-200/20 blur-3xl rounded-full -translate-y-1/2 translate-x-1/2"></div>
-              <div className="absolute bottom-0 left-0 w-48 h-48 bg-blue-200/20 blur-3xl rounded-full translate-y-1/2 -translate-x-1/2"></div>
-
-              <div className="max-w-2xl relative z-10 text-center lg:text-left">
-                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-orange-100 dark:bg-orange-900/40 text-orange-600 dark:text-orange-400 text-xs font-black mb-8 uppercase tracking-widest shadow-sm">
-                  Paiement Local & Flexible
-                </div>
-                <h2 className="text-3xl md:text-6xl font-black tracking-tighter text-blue-950 dark:text-white mb-6 leading-none">
-                  Payez comme <br /><span className="text-orange-500">vous voulez</span>.
-                </h2>
-                <p className="text-blue-900/70 dark:text-blue-300/60 text-lg md:text-xl font-medium leading-relaxed text-justify md:text-center lg:text-left">
-                  Nous acceptons toutes les solutions de paiement locales : <span className="font-bold underline decoration-orange-400">Mixx by Yas</span>, <span className="font-bold underline decoration-orange-400">Moov Money (Flooz)</span> et cartes bancaires. Sécurisé, rapide, flexible.
-                </p>
-              </div>
-
-              <div className="flex flex-wrap gap-4 justify-center relative z-10">
-                <motion.div whileHover={{ y: -5, scale: 1.05 }} className="px-6 py-4 bg-white dark:bg-slate-800 rounded-2xl shadow-xl border border-slate-100 dark:border-slate-700 flex items-center gap-3">
-                  <img src="https://tse4.mm.bing.net/th/id/OIP.8InsObAPgaS51rOV9gkp5AAAAA?r=0&w=400&h=300&rs=1&pid=ImgDetMain&o=7&rm=3" alt="T-Money" className="h-6" />
-                  <span className="font-black text-[#0033A0] dark:text-white">Mixx by Yas</span>
-                </motion.div>
-                <motion.div whileHover={{ y: -5, scale: 1.05 }} className="px-6 py-4 bg-white dark:bg-slate-800 rounded-2xl shadow-xl border border-slate-100 dark:border-slate-700 flex items-center gap-3">
-                  <img src="https://tse2.mm.bing.net/th/id/OIP.hDsjDp1ZHd4JY67f-Xzv3wHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Moov Money" className="h-6" />
-                  <span className="font-black text-[#005C9E] dark:text-[#FF7900]">Flooz</span>
-                </motion.div>
-                <motion.div whileHover={{ y: -5, scale: 1.05 }} className="px-6 py-4 bg-white dark:bg-slate-800 rounded-2xl shadow-xl border border-slate-100 dark:border-slate-700 flex items-center justify-center h-[74px] w-32">
-                  <img src="https://ai-image-editor-wasabi-bucket-prod-cdn.phot.ai/initialinitialLoadAssets/logos/VISA.webp" alt="VISA" className="h-6" />
-                  <span className="font-black text-[#005C9E] dark:text-[#FF7900]">   Card</span>
-                </motion.div>
-                {/* <motion.div whileHover={{ y: -5, scale: 1.05 }} className="px-6 py-4 bg-white dark:bg-slate-800 rounded-2xl shadow-xl border border-slate-100 dark:border-slate-700 flex items-center justify-center h-[74px] w-32">
-                  <img src="https://w7.pngwing.com/pngs/598/890/png-transparent-mastercard-icon.png" alt="Mastercard" className="h-8" />
-                  <span className="font-black text-[#005C9E] dark:text-[#FF7900]">  Mastercard</span>
-                </motion.div> */}
-              </div>
-            </motion.div>
-          </div>
-        </section>
-
-        <ContactSection />
-        {/* <Testimonials /> */}
-
-        {/* CTA Section */}
-        <section id="cta" className="py-32 bg-white dark:bg-slate-950 overflow-hidden group">
-          <div className="max-w-7xl mx-auto px-6">
-            <motion.div
-              initial={{ opacity: 0, y: 100 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
-              className="bg-gradient-to-br from-blue-600 to-indigo-700 dark:from-blue-900 dark:to-indigo-950 rounded-[4rem] p-12 md:p-24 relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-16 shadow-[0_40px_80px_-20px_rgba(37,99,235,0.4)]"
-            >
-              {/* Background decor */}
-              <motion.div
-                animate={{
-                  scale: [1, 1.5, 1],
-                  rotate: [0, 90, 0],
-                  opacity: [0.2, 0.4, 0.2]
-                }}
-                transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
-                className="absolute top-0 right-0 w-[500px] h-[500px] bg-white rounded-full blur-[120px] -translate-y-1/2 translate-x-1/2"
-              ></motion.div>
-
-              <div className="relative z-10 max-w-xl text-white text-center md:text-left">
-                <h2 className="text-4xl md:text-7xl font-black tracking-tighter mb-8 leading-[0.9]">Prêt à imprimer vos <br />meilleures <span className="text-blue-200">histoires</span> ?</h2>
-                <p className="text-blue-50 text-lg md:text-xl mb-12 font-medium opacity-90 leading-relaxed text-justify md:text-left">Téléchargez l'application dès aujourd'hui et recevez 5 tirages de bienvenue offerts pour votre première commande.</p>
-                <div className="flex flex-col sm:flex-row flex-wrap gap-6 justify-center md:justify-start">
-                  <button
-                    onClick={handleAppStoreClick}
-                    className="bg-white text-slate-900 px-8 py-4 md:px-10 md:py-5 rounded-2xl flex items-center justify-center gap-4 hover:scale-105 active:scale-95 transition-all shadow-xl font-black"
-                  >
-                    <svg className="w-7 h-7 md:w-8 md:h-8 fill-current" viewBox="0 0 384 512"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z" /></svg>
-                    <div className="text-left">
-                      <p className="text-[10px] uppercase opacity-60 leading-none mb-1 tracking-widest">Download on</p>
-                      <p className="text-lg md:text-xl font-black leading-none mt-1">App Store</p>
-                    </div>
-                  </button>
-                  <button className="bg-blue-950/20 backdrop-blur-xl border-2 border-white/20 text-white px-8 py-4 md:px-10 md:py-5 rounded-2xl flex items-center justify-center gap-4 hover:scale-105 active:scale-95 transition-all shadow-xl font-black">
-                    <svg className="w-7 h-7 md:w-8 md:h-8" viewBox="0 0 512 512"><path fill="#EA4335" d="M325.3 234.3L104.6 13l280.8 161.2-60.1 60.1z" /><path fill="#FBBC04" d="M47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l256.6-256L47 0z" /><path fill="#34A853" d="M425.2 225.6l-58.9-34.1-65.7 64.5 65.7 64.5 60.1-34.1c18-14.3 18-46.5-1.2-60.8z" /><path fill="#4285F4" d="M104.6 499l280.8-161.2-60.1-60.1L104.6 499z" /></svg>
-                    <div className="text-left">
-                      <p className="text-[10px] uppercase opacity-60 leading-none mb-1 tracking-widest">Get it on</p>
-                      <p className="text-lg md:text-xl font-black leading-none mt-1">Google Play</p>
-                    </div>
-                  </button>
-                </div>
-              </div>
-
-              <div className="relative z-10 hidden xl:block translate-y-20">
+            {/* Payment Section */}
+            <section className="py-24 bg-white dark:bg-slate-900 overflow-hidden">
+              <div className="max-w-7xl mx-auto px-6">
                 <motion.div
-                  animate={{
-                    y: [0, -20, 0],
-                    rotateX: [0, 10, 0],
-                    rotateY: [0, -10, 0]
-                  }}
-                  transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-                  whileHover={{ scale: 1.05, rotate: 0 }}
-                  className="w-[320px] h-[550px] bg-white rounded-[3.5rem] border-[12px] border-blue-950 shadow-[0_60px_100px_-30px_rgba(0,0,0,0.5)] relative cursor-pointer group"
+                  initial={{ opacity: 0, y: 50 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  className="relative p-12 md:p-20 rounded-[4rem] bg-orange-50/50 dark:bg-orange-950/10 border-2 border-orange-100 dark:border-orange-900/20 flex flex-col lg:flex-row items-center justify-between gap-12 overflow-hidden"
                 >
-                  <img src="https://images.unsplash.com/photo-1542038784456-1ea8e935640e?auto=format&fit=crop&q=80&w=800" className="w-full h-full object-cover rounded-[2.5rem]" alt="App Preview" referrerPolicy="no-referrer" />
-                  <div className="absolute inset-0 bg-orange-600/20 rounded-[2.5rem] opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                    <div className="w-20 h-20 bg-white rounded-full flex items-center justify-center shadow-2xl">
-                      <Zap className="w-10 h-10 text-orange-600" />
+                  {/* Decorative elements */}
+                  <div className="absolute top-0 right-0 w-64 h-64 bg-orange-200/20 blur-3xl rounded-full -translate-y-1/2 translate-x-1/2"></div>
+                  <div className="absolute bottom-0 left-0 w-48 h-48 bg-blue-200/20 blur-3xl rounded-full translate-y-1/2 -translate-x-1/2"></div>
+
+                  <div className="max-w-2xl relative z-10 text-center lg:text-left">
+                    <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-orange-100 dark:bg-orange-900/40 text-orange-600 dark:text-orange-400 text-xs font-black mb-8 uppercase tracking-widest shadow-sm">
+                      Paiement Local & Flexible
                     </div>
+                    <h2 className="text-3xl md:text-6xl font-black tracking-tighter text-blue-950 dark:text-white mb-6 leading-none">
+                      Payez comme <br /><span className="text-orange-500">vous voulez</span>.
+                    </h2>
+                    <p className="text-blue-900/70 dark:text-blue-300/60 text-lg md:text-xl font-medium leading-relaxed text-justify md:text-center lg:text-left">
+                      Nous acceptons toutes les solutions de paiement locales : <span className="font-bold underline decoration-orange-400">Mixx by Yas</span>, <span className="font-bold underline decoration-orange-400">Moov Money (Flooz)</span> et cartes bancaires. Sécurisé, rapide, flexible.
+                    </p>
+                  </div>
+
+                  <div className="flex flex-wrap gap-4 justify-center relative z-10">
+                    <motion.div whileHover={{ y: -5, scale: 1.05 }} className="px-6 py-4 bg-white dark:bg-slate-800 rounded-2xl shadow-xl border border-slate-100 dark:border-slate-700 flex items-center gap-3">
+                      <img src="https://tse4.mm.bing.net/th/id/OIP.8InsObAPgaS51rOV9gkp5AAAAA?r=0&w=400&h=300&rs=1&pid=ImgDetMain&o=7&rm=3" alt="T-Money" className="h-6" />
+                      <span className="font-black text-[#0033A0] dark:text-white">Mixx by Yas</span>
+                    </motion.div>
+                    <motion.div whileHover={{ y: -5, scale: 1.05 }} className="px-6 py-4 bg-white dark:bg-slate-800 rounded-2xl shadow-xl border border-slate-100 dark:border-slate-700 flex items-center gap-3">
+                      <img src="https://tse2.mm.bing.net/th/id/OIP.hDsjDp1ZHd4JY67f-Xzv3wHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Moov Money" className="h-6" />
+                      <span className="font-black text-[#005C9E] dark:text-[#FF7900]">Flooz</span>
+                    </motion.div>
+                    <motion.div whileHover={{ y: -5, scale: 1.05 }} className="px-6 py-4 bg-white dark:bg-slate-800 rounded-2xl shadow-xl border border-slate-100 dark:border-slate-700 flex items-center justify-center h-[74px] w-32 cursor-pointer">
+                      <img src="https://ai-image-editor-wasabi-bucket-prod-cdn.phot.ai/initialinitialLoadAssets/logos/VISA.webp" alt="VISA" className="h-6" />
+                      <span className="font-black text-[#005C9E] dark:text-[#FF7900]">   Card</span>
+                    </motion.div>
                   </div>
                 </motion.div>
               </div>
-            </motion.div>
-          </div>
-        </section>
-      </main>
-      <Footer />
+            </section>
+
+            <ContactSection />
+
+            {/* CTA Section */}
+            <section id="cta" className="py-32 bg-white dark:bg-slate-950 overflow-hidden group">
+              <div className="max-w-7xl mx-auto px-6">
+                <motion.div
+                  initial={{ opacity: 0, y: 100 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
+                  className="bg-gradient-to-br from-blue-600 to-indigo-700 dark:from-blue-900 dark:to-indigo-950 rounded-[4rem] p-12 md:p-24 relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-16 shadow-[0_40px_80px_-20px_rgba(37,99,235,0.4)]"
+                >
+                  {/* Background decor */}
+                  <motion.div
+                    animate={{
+                      scale: [1, 1.5, 1],
+                      rotate: [0, 90, 0],
+                      opacity: [0.2, 0.4, 0.2]
+                    }}
+                    transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
+                    className="absolute top-0 right-0 w-[500px] h-[500px] bg-white rounded-full blur-[120px] -translate-y-1/2 translate-x-1/2"
+                  ></motion.div>
+
+                  <div className="relative z-10 max-w-xl text-white text-center md:text-left">
+                    <h2 className="text-4xl md:text-7xl font-black tracking-tighter mb-8 leading-[0.9]">Prêt à imprimer vos <br />meilleures <span className="text-blue-200">histoires</span> ?</h2>
+                    <p className="text-blue-50 text-lg md:text-xl mb-12 font-medium opacity-90 leading-relaxed text-justify md:text-left">Téléchargez l'application dès aujourd'hui et recevez 5 tirages de bienvenue offerts pour votre première commande.</p>
+                    <div className="flex flex-col sm:flex-row flex-wrap gap-6 justify-center md:justify-start">
+                      <button
+                        onClick={handleAppStoreClick}
+                        className="bg-white text-slate-900 px-8 py-4 md:px-10 md:py-5 rounded-2xl flex items-center justify-center gap-4 hover:scale-105 active:scale-95 transition-all shadow-xl font-black cursor-pointer"
+                      >
+                        <svg className="w-7 h-7 md:w-8 md:h-8 fill-current" viewBox="0 0 384 512"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z" /></svg>
+                        <div className="text-left">
+                          <p className="text-[10px] uppercase opacity-60 leading-none mb-1 tracking-widest">Download on</p>
+                          <p className="text-lg md:text-xl font-black leading-none mt-1">App Store</p>
+                        </div>
+                      </button>
+                      <button onClick={handleAppStoreClick} className="bg-blue-950/20 backdrop-blur-xl border-2 border-white/20 text-white px-8 py-4 md:px-10 md:py-5 rounded-2xl flex items-center justify-center gap-4 hover:scale-105 active:scale-95 transition-all shadow-xl font-black cursor-pointer">
+                        <svg className="w-7 h-7 md:w-8 md:h-8" viewBox="0 0 512 512"><path fill="#EA4335" d="M325.3 234.3L104.6 13l280.8 161.2-60.1 60.1z" /><path fill="#FBBC04" d="M47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l256.6-256L47 0z" /><path fill="#34A853" d="M425.2 225.6l-58.9-34.1-65.7 64.5 65.7 64.5 60.1-34.1c18-14.3 18-46.5-1.2-60.8z" /><path fill="#4285F4" d="M104.6 499l280.8-161.2-60.1-60.1L104.6 499z" /></svg>
+                        <div className="text-left">
+                          <p className="text-[10px] uppercase opacity-60 leading-none mb-1 tracking-widest">Get it on</p>
+                          <p className="text-lg md:text-xl font-black leading-none mt-1">Google Play</p>
+                        </div>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="relative z-10 hidden xl:block translate-y-20">
+                    <motion.div
+                      animate={{
+                        y: [0, -20, 0],
+                        rotateX: [0, 10, 0],
+                        rotateY: [0, -10, 0]
+                      }}
+                      transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+                      whileHover={{ scale: 1.05, rotate: 0 }}
+                      className="w-[320px] h-[550px] bg-white rounded-[3.5rem] border-[12px] border-blue-950 shadow-[0_60px_100px_-30px_rgba(0,0,0,0.5)] relative cursor-pointer group"
+                    >
+                      <img src="https://images.unsplash.com/photo-1542038784456-1ea8e935640e?auto=format&fit=crop&q=80&w=800" className="w-full h-full object-cover rounded-[2.5rem]" alt="App Preview" referrerPolicy="no-referrer" />
+                      <div className="absolute inset-0 bg-orange-600/20 rounded-[2.5rem] opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <div className="w-20 h-20 bg-white rounded-full flex items-center justify-center shadow-2xl">
+                          <Zap className="w-10 h-10 text-orange-600" />
+                        </div>
+                      </div>
+                    </motion.div>
+                  </div>
+                </motion.div>
+              </div>
+            </section>
+          </motion.main>
+        )}
+
+        {currentPage === 'cgu_cgv' && (
+          <CGUCGV key="cgu_cgv" onBackToHome={() => setCurrentPage('home')} />
+        )}
+
+        {currentPage === 'confidentialite' && (
+          <Confidentialite key="confidentialite" onBackToHome={() => setCurrentPage('home')} />
+        )}
+      </AnimatePresence>
+
+      <Footer currentPage={currentPage} setCurrentPage={setCurrentPage} />
     </div>
   );
 }
