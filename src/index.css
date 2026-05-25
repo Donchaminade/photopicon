@@ -18,3 +18,13 @@
     scroll-behavior: smooth;
   }
 }
+
+@layer components {
+  .splash-ambient-bg {
+    background: radial-gradient(
+      circle at center,
+      rgba(30, 58, 138, 0.15) 0%,
+      rgba(2, 6, 23, 1) 100%
+    );
+  }
+}

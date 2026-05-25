@@ -1,5 +1,5 @@
 import { motion, useScroll, useTransform, useSpring, AnimatePresence } from "motion/react";
-import { Camera, Image as ImageIcon, Smartphone, Zap, CheckCircle2, ChevronRight, Menu, X, Instagram, Facebook, Mail, Sun, Moon, ArrowLeft, ArrowRight, Phone, MapPin, Send } from "lucide-react";
+import { Camera, Image as ImageIcon, Smartphone, Zap, CheckCircle2, ChevronRight, Menu, X, Instagram, Facebook, Mail, Sun, Moon, ArrowLeft, ArrowRight, Phone, MapPin, Send, Clock } from "lucide-react";
 import React, { useState, useEffect, useRef, FormEvent } from "react";
 import CGUCGV from "./CGUCGV";
 import Confidentialite from "./Confidentialite";
@@ -13,7 +13,7 @@ const SplashScreen = ({ onComplete }: { onComplete: () => void, key?: string }) 
       className="fixed inset-0 z-[999] flex items-center justify-center overflow-hidden bg-slate-950"
     >
       {/* Premium Ambient Background */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(30,58,138,0.15)_0%,rgba(2,6,23,1)_100%)]" />
+      <div className="absolute inset-0 splash-ambient-bg" />
 
       {/* Animated glowing orbs in background */}
       <motion.div
@@ -618,11 +618,10 @@ const Testimonials = () => {
 };
 
 const PricingSection = () => {
-  const pricingGroups: {
-    label: string;
-    variant: "standard" | "frame";
-    items: { size: string; price: string }[];
-  }[] = [
+  const pricingGroups: (
+    | { variant: "standard"; label: string; items: { size: string; price: string }[] }
+    | { variant: "frame"; frameAmount: string; items: { size: string; price: string }[] }
+  )[] = [
     {
       label: "Tirages standard",
       variant: "standard",
@@ -634,8 +633,8 @@ const PricingSection = () => {
       ],
     },
     {
-      label: "Cadre photo : 2000 F",
       variant: "frame",
+      frameAmount: "2 000",
       items: [
         { size: "24 x 30", price: "1000 F" },
         { size: "20 x 25", price: "1000 F" },
@@ -643,20 +642,22 @@ const PricingSection = () => {
       ],
     },
     {
-      label: "Cadre photo : 3000 F",
       variant: "frame",
+      frameAmount: "3 000",
       items: [
         { size: "30 x 40", price: "1200 F" },
         { size: "30 x 45", price: "1200 F" },
       ],
     },
     {
-      label: "Cadre photo : 12500 F",
       variant: "frame",
-      items: [
-        { size: "50 x 60", price: "3000 F" },
-        { size: "40 x 50", price: "2500 F" },
-      ],
+      frameAmount: "12 500",
+      items: [{ size: "40 x 50", price: "2500 F" }],
+    },
+    {
+      variant: "frame",
+      frameAmount: "17 000",
+      items: [{ size: "50 x 60", price: "3000 F" }],
     },
   ];
 
@@ -681,25 +682,36 @@ const PricingSection = () => {
         <div className="grid md:grid-cols-2 gap-8 lg:gap-10">
           {pricingGroups.map((group, groupIndex) => {
             const isFrame = group.variant === "frame";
+            const groupKey = isFrame ? group.frameAmount : group.label;
             return (
               <motion.div
-                key={group.label}
+                key={groupKey}
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: groupIndex * 0.08 }}
                 whileHover={{ y: -4 }}
-                className="flex flex-col rounded-[2rem] overflow-hidden border border-blue-100/80 dark:border-slate-700 bg-white dark:bg-slate-800 shadow-xl shadow-blue-200/30 dark:shadow-none ring-1 ring-blue-50 dark:ring-slate-700"
+                className={`flex flex-col rounded-[2rem] overflow-hidden border shadow-xl ring-1 ${
+                  isFrame
+                    ? "border-white/60 dark:border-slate-600 bg-gradient-to-b from-orange-50/80 via-white to-white dark:from-slate-800 dark:via-slate-800 dark:to-slate-900 shadow-orange-200/20 dark:shadow-none ring-white/50 dark:ring-slate-700"
+                    : "border-blue-100/80 dark:border-slate-700 bg-white dark:bg-slate-800 shadow-blue-200/30 dark:shadow-none ring-blue-50 dark:ring-slate-700"
+                }`}
               >
-                <div
-                  className={`py-4 px-6 text-center shrink-0 ${
-                    isFrame
-                      ? "bg-gradient-to-r from-orange-400 via-orange-500 to-orange-400 text-slate-900"
-                      : "bg-gradient-to-r from-blue-500 via-blue-600 to-blue-500 text-white"
-                  }`}
-                >
-                  <p className="text-sm md:text-base font-black tracking-tight">{group.label}</p>
-                </div>
+                {isFrame ? (
+                  <div className="py-4 px-6 flex flex-wrap items-center justify-center gap-2 sm:gap-3 shrink-0 bg-gradient-to-r from-orange-400 via-orange-500 to-orange-400">
+                    <p className="text-sm md:text-base font-black text-slate-900 tracking-tight">Cadre photo</p>
+                    <span className="text-slate-900/60 font-black">—</span>
+                    <div className="px-5 py-2 rounded-lg bg-white/90 dark:bg-white/15 backdrop-blur-md border border-white/90 dark:border-white/25 shadow-[0_4px_16px_rgba(0,0,0,0.08)]">
+                      <p className="text-base sm:text-lg font-black text-orange-500 tracking-tight whitespace-nowrap">
+                        {group.frameAmount} FCFA
+                      </p>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="py-4 px-6 text-center shrink-0 bg-gradient-to-r from-blue-500 via-blue-600 to-blue-500 text-white">
+                    <p className="text-sm md:text-base font-black tracking-tight">{group.label}</p>
+                  </div>
+                )}
 
                 <div className="divide-y divide-blue-100/80 dark:divide-slate-700 flex-1">
                   {group.items.map((item, rowIndex) => (
@@ -737,17 +749,65 @@ const PricingSection = () => {
         </div>
 
         <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="mt-12 rounded-[2rem] overflow-hidden border border-blue-100/80 dark:border-slate-700 bg-gradient-to-b from-blue-50/90 via-white to-white dark:from-slate-800 dark:via-slate-800 dark:to-slate-900 shadow-xl shadow-blue-200/25 dark:shadow-none ring-1 ring-blue-50 dark:ring-slate-700"
+        >
+          <div className="py-4 px-6 flex items-center justify-center gap-3 bg-gradient-to-r from-blue-500 via-blue-600 to-blue-500 text-white">
+            <Clock className="w-5 h-5 shrink-0 opacity-90" />
+            <p className="text-sm md:text-base font-black tracking-tight">Délais de traitement</p>
+          </div>
+
+          <div className="p-6 sm:p-8">
+            <div className="grid sm:grid-cols-2 gap-5 sm:gap-6">
+              <div className="group relative flex flex-col items-center text-center p-6 sm:p-8 rounded-2xl bg-white/80 dark:bg-white/5 backdrop-blur-xl border border-white/90 dark:border-white/15 shadow-[0_8px_32px_rgba(59,130,246,0.08),0_2px_8px_rgba(0,0,0,0.04)] dark:shadow-[0_8px_32px_rgba(0,0,0,0.25)] transition-transform hover:-translate-y-0.5">
+                <div className="w-12 h-12 mb-4 rounded-2xl bg-blue-50 dark:bg-blue-900/50 flex items-center justify-center text-blue-600 dark:text-blue-400">
+                  <Clock className="w-6 h-6" />
+                </div>
+                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400 mb-2">Standard</p>
+                <p className="text-4xl sm:text-5xl font-black text-blue-600 dark:text-blue-400 leading-none mb-2">
+                  72<span className="text-2xl sm:text-3xl ml-1 text-blue-400/80 dark:text-blue-500/80">h</span>
+                </p>
+                <p className="text-sm font-medium text-slate-500 dark:text-slate-400">Livraison sous 3 jours ouvrés</p>
+              </div>
+
+              <div className="group relative flex flex-col items-center text-center p-6 sm:p-8 rounded-2xl bg-white/80 dark:bg-white/5 backdrop-blur-xl border border-orange-200/60 dark:border-orange-500/20 shadow-[0_8px_32px_rgba(249,115,22,0.1),0_2px_8px_rgba(0,0,0,0.04)] dark:shadow-[0_8px_32px_rgba(0,0,0,0.25)] transition-transform hover:-translate-y-0.5 ring-1 ring-orange-100/50 dark:ring-orange-500/10">
+                <div className="absolute top-4 right-4 px-2.5 py-1 rounded-full bg-orange-500 text-[10px] font-black uppercase tracking-wider text-white">
+                  Rapide
+                </div>
+                <div className="w-12 h-12 mb-4 rounded-2xl bg-orange-50 dark:bg-orange-900/30 flex items-center justify-center text-orange-500">
+                  <Zap className="w-6 h-6" />
+                </div>
+                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400 mb-2">Express</p>
+                <p className="text-4xl sm:text-5xl font-black text-orange-500 leading-none mb-2">
+                  24<span className="text-2xl sm:text-3xl ml-1 text-orange-400/80">h</span>
+                </p>
+                <p className="text-sm font-medium text-slate-500 dark:text-slate-400">Livraison en 1 jour ouvré</p>
+              </div>
+            </div>
+
+            <p className="mt-6 pt-5 border-t border-blue-100/80 dark:border-slate-700 text-center text-sm text-slate-500 dark:text-slate-400 font-medium">
+              Les délais s&apos;appliquent à partir de la{" "}
+              <span className="font-bold text-blue-950 dark:text-slate-200">validation de votre commande</span>.
+            </p>
+          </div>
+        </motion.div>
+
+        <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="mt-20 p-8 rounded-[3rem] bg-blue-600 text-white flex flex-col md:flex-row items-center justify-between gap-8 shadow-2xl"
+          className="mt-12 p-5 sm:p-6 rounded-2xl sm:rounded-3xl bg-blue-600 text-white flex flex-col md:flex-row items-center justify-between gap-5 shadow-2xl"
         >
-          <div className="max-w-xl">
-            <h3 className="text-3xl font-black mb-4">Besoin d'un format spécifique ?</h3>
-            <p className="text-blue-100 font-medium opacity-90">Pour toute demande particulière ou tirage grand format sur mesure, n'hésitez pas à nous contacter.</p>
+          <div className="max-w-xl text-center md:text-left">
+            <h3 className="text-lg sm:text-xl font-black mb-2">Besoin d'un format spécifique ?</h3>
+            <p className="text-sm text-blue-100 font-medium opacity-90 leading-relaxed">
+              Pour toute demande particulière ou tirage grand format sur mesure, n&apos;hésitez pas à nous contacter.
+            </p>
           </div>
-          <button className="bg-white text-blue-600 px-10 py-5 rounded-2xl font-black hover:scale-105 active:scale-95 transition-all shadow-xl flex items-center gap-3 whitespace-nowrap">
-            Contactez-nous <Mail className="w-6 h-6" />
+          <button className="bg-white text-blue-600 text-sm px-6 py-3 rounded-xl font-bold hover:scale-105 active:scale-95 transition-all shadow-xl flex items-center gap-2 whitespace-nowrap">
+            Contactez-nous <Mail className="w-4 h-4" />
           </button>
         </motion.div>
       </div>
