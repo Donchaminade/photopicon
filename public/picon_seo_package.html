@@ -1,0 +1,262 @@
+
+<style>
+  :root { --accent: #D85A30; --accent-light: #FAECE7; --accent-dark: #712B13; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font-sans); }
+  .wrap { padding: 1.5rem 0; }
+  .tabs { display: flex; gap: 6px; margin-bottom: 1.5rem; flex-wrap: wrap; }
+  .tab { padding: 7px 14px; font-size: 13px; font-weight: 500; border-radius: var(--border-radius-md); border: 0.5px solid var(--color-border-secondary); background: var(--color-background-primary); color: var(--color-text-secondary); cursor: pointer; transition: all .15s; }
+  .tab.active { background: var(--accent-light); color: var(--accent-dark); border-color: var(--accent); }
+  .tab:hover:not(.active) { background: var(--color-background-secondary); }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .section { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1.25rem; margin-bottom: 1rem; }
+  .section-label { font-size: 11px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin-bottom: .75rem; }
+  .field { margin-bottom: 1rem; }
+  .field:last-child { margin-bottom: 0; }
+  .field-name { font-size: 12px; color: var(--color-text-secondary); margin-bottom: 4px; }
+  .code-block { background: var(--color-background-secondary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); padding: .75rem 1rem; font-family: var(--font-mono); font-size: 12.5px; line-height: 1.65; color: var(--color-text-primary); position: relative; white-space: pre-wrap; word-break: break-word; }
+  .copy-btn { position: absolute; top: 8px; right: 8px; padding: 3px 8px; font-size: 11px; border: 0.5px solid var(--color-border-secondary); border-radius: var(--border-radius-md); background: var(--color-background-primary); color: var(--color-text-secondary); cursor: pointer; }
+  .copy-btn:hover { background: var(--color-background-secondary); }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: var(--border-radius-md); font-size: 11px; font-weight: 500; }
+  .badge-ok { background: #EAF3DE; color: #27500A; }
+  .badge-warn { background: #FAEEDA; color: #633806; }
+  .badge-page { background: var(--accent-light); color: var(--accent-dark); }
+  .char-count { font-size: 11px; color: var(--color-text-tertiary); margin-top: 4px; }
+  .kw-grid { display: flex; gap: 6px; flex-wrap: wrap; }
+  .kw { padding: 4px 10px; background: var(--color-background-secondary); border: 0.5px solid var(--color-border-tertiary); border-radius: 20px; font-size: 12px; color: var(--color-text-secondary); }
+  .insight { display: flex; gap: 10px; padding: .75rem; background: var(--color-background-secondary); border-radius: var(--border-radius-md); margin-bottom: .5rem; font-size: 13px; }
+  .insight i { color: var(--accent); font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+  .page-card { border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); overflow: hidden; margin-bottom: 1rem; }
+  .page-header { padding: .75rem 1.25rem; background: var(--color-background-secondary); display: flex; justify-content: space-between; align-items: center; }
+  .page-title { font-size: 14px; font-weight: 500; color: var(--color-text-primary); }
+  .page-body { padding: 1.25rem; }
+  h3.sub { font-size: 13px; font-weight: 500; color: var(--color-text-secondary); margin: 1rem 0 .5rem; }
+</style>
+
+<div class="wrap">
+  <div class="tabs">
+    <button class="tab active" onclick="showTab('meta')"><i class="ti ti-code" aria-hidden="true"></i> Balises meta</button>
+    <button class="tab" onclick="showTab('content')"><i class="ti ti-file-text" aria-hidden="true"></i> Pages de contenu</button>
+    <button class="tab" onclick="showTab('gmb')"><i class="ti ti-map-pin" aria-hidden="true"></i> Google Business</button>
+  </div>
+
+  <div id="tab-meta" class="panel active">
+    <div class="section">
+      <div class="section-label">Page d'accueil — photopicon.com</div>
+      <div class="field">
+        <div class="field-name">Title tag <span class="badge badge-ok">55 car.</span></div>
+        <div class="code-block" id="title1">PICON – Impression photo en ligne | Livraison à Lomé, Togo<button class="copy-btn" onclick="cp('title1')">Copier</button></div>
+      </div>
+      <div class="field">
+        <div class="field-name">Meta description <span class="badge badge-ok">152 car.</span></div>
+        <div class="code-block" id="desc1">Commandez vos impressions photo directement depuis votre smartphone. PICON imprime et livre à domicile à Lomé et dans tout le Togo. Essayez maintenant →<button class="copy-btn" onclick="cp('desc1')">Copier</button></div>
+      </div>
+      <div class="field">
+        <div class="field-name">OG Title</div>
+        <div class="code-block" id="og1">PICON – Vos photos imprimées et livrées chez vous au Togo<button class="copy-btn" onclick="cp('og1')">Copier</button></div>
+      </div>
+      <div class="field">
+        <div class="field-name">OG Description</div>
+        <div class="code-block" id="ogd1">Imprimez vos meilleurs souvenirs en quelques clics. Livraison à domicile à Lomé et dans les grandes villes du Togo.<button class="copy-btn" onclick="cp('ogd1')">Copier</button></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-label">Page service — Comment ça marche</div>
+      <div class="field">
+        <div class="field-name">Title tag <span class="badge badge-ok">57 car.</span></div>
+        <div class="code-block" id="title2">Comment imprimer vos photos depuis le téléphone | PICON<button class="copy-btn" onclick="cp('title2')">Copier</button></div>
+      </div>
+      <div class="field">
+        <div class="field-name">Meta description <span class="badge badge-ok">148 car.</span></div>
+        <div class="code-block" id="desc2">Sélectionnez, commandez, recevez. En 3 étapes simples, PICON transforme vos photos numériques en tirages de qualité professionnelle livrés à domicile.<button class="copy-btn" onclick="cp('desc2')">Copier</button></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-label">Page Tarifs</div>
+      <div class="field">
+        <div class="field-name">Title tag <span class="badge badge-ok">52 car.</span></div>
+        <div class="code-block" id="title3">Tarifs impression photo Lomé – Togo | PICON<button class="copy-btn" onclick="cp('title3')">Copier</button></div>
+      </div>
+      <div class="field">
+        <div class="field-name">Meta description <span class="badge badge-warn">145 car.</span></div>
+        <div class="code-block" id="desc3">Découvrez nos prix pour l'impression photo au Togo. Tirages 10x15, formats poster, photos encadrées. Commandez en ligne, livraison rapide à Lomé.<button class="copy-btn" onclick="cp('desc3')">Copier</button></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-label">Mots-clés cibles prioritaires</div>
+      <div class="kw-grid">
+        <span class="kw">impression photo Lomé</span>
+        <span class="kw">imprimer photo smartphone Togo</span>
+        <span class="kw">laboratoire photo en ligne Togo</span>
+        <span class="kw">tirage photo livraison domicile</span>
+        <span class="kw">commander tirage photo Togo</span>
+        <span class="kw">impression photo depuis téléphone</span>
+        <span class="kw">PICON laboratoire photo</span>
+        <span class="kw">application impression photo Lomé</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-content" class="panel">
+    <div class="page-card">
+      <div class="page-header">
+        <span class="page-title">Page d'accueil — Hero section</span>
+        <span class="badge badge-page">H1 · Transactionnel</span>
+      </div>
+      <div class="page-body">
+        <div class="field">
+          <div class="field-name">H1 (unique, keyword principal)</div>
+          <div class="code-block" id="h1home">Impression photo en ligne au Togo — Livrée chez vous<button class="copy-btn" onclick="cp('h1home')">Copier</button></div>
+        </div>
+        <div class="field">
+          <div class="field-name">Accroche (sous le H1, 2 lignes max)</div>
+          <div class="code-block" id="accroche">Chargez vos photos depuis votre smartphone, passez commande en ligne et recevez vos tirages directement à domicile, à Lomé et dans tout le Togo.<button class="copy-btn" onclick="cp('accroche')">Copier</button></div>
+        </div>
+        <div class="field">
+          <div class="field-name">CTA principal</div>
+          <div class="code-block" id="cta1">Commander mes photos →<button class="copy-btn" onclick="cp('cta1')">Copier</button></div>
+        </div>
+        <div class="field">
+          <div class="field-name">Section "Comment ça marche" — H2</div>
+          <div class="code-block" id="h2how">3 étapes pour imprimer vos photos depuis votre téléphone<button class="copy-btn" onclick="cp('h2how')">Copier</button></div>
+        </div>
+        <div class="field">
+          <div class="field-name">Étapes (format liste)</div>
+          <div class="code-block" id="steps">1. Chargez vos photos — Sélectionnez vos clichés depuis votre galerie ou vos réseaux sociaux.
+2. Choisissez votre format — 10x15, 13x18, poster ou photo encadrée.
+3. Recevez à domicile — Livraison rapide à Lomé et dans les grandes villes du Togo.<button class="copy-btn" onclick="cp('steps')">Copier</button></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-card">
+      <div class="page-header">
+        <span class="page-title">Page "Pourquoi imprimer ?" — Blog/SEO</span>
+        <span class="badge badge-page">Informationnel · Longue traîne</span>
+      </div>
+      <div class="page-body">
+        <div class="field">
+          <div class="field-name">H1</div>
+          <div class="code-block" id="h1blog">Pourquoi imprimer vos photos en 2025 ? Le guide pratique au Togo<button class="copy-btn" onclick="cp('h1blog')">Copier</button></div>
+        </div>
+        <div class="field">
+          <div class="field-name">Introduction (150 mots max, mobile-first)</div>
+          <div class="code-block" id="blogintro">Vos photos dorment dans votre téléphone depuis des mois. Vous n'êtes pas seul.
+
+Au Togo, des milliers de souvenirs restent prisonniers des galeries numériques, invisibles et fragiles.
+
+Imprimer ses photos, c'est les rendre réelles. Un tirage qu'on tient entre les mains vaut mille likes.
+
+Avec PICON, vous commandez depuis votre smartphone et recevez vos impressions chez vous — sans vous déplacer.<button class="copy-btn" onclick="cp('blogintro')">Copier</button></div>
+        </div>
+        <div class="field">
+          <div class="field-name">H2 — Sous-sections suggérées</div>
+          <div class="code-block" id="blogh2">H2 : La mémoire numérique est fragile — pensez au tirage photo
+H2 : Comment imprimer vos photos depuis votre téléphone en 3 clics
+H2 : Quels formats choisir pour vos impressions photo ?
+H2 : Livraison photo à domicile à Lomé : comment ça marche avec PICON ?<button class="copy-btn" onclick="cp('blogh2')">Copier</button></div>
+        </div>
+        <div class="field">
+          <div class="field-name">Alt text suggéré pour l'image principale</div>
+          <div class="code-block" id="alt1">Interface de l'application PICON pour commander une impression photo depuis un smartphone au Togo<button class="copy-btn" onclick="cp('alt1')">Copier</button></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-card">
+      <div class="page-header">
+        <span class="page-title">Page "Idées cadeaux photo" — Blog/SEO</span>
+        <span class="badge badge-page">Informationnel · Conversion</span>
+      </div>
+      <div class="page-body">
+        <div class="field">
+          <div class="field-name">H1</div>
+          <div class="code-block" id="h1gift">5 idées de cadeaux photo originaux à offrir au Togo<button class="copy-btn" onclick="cp('h1gift')">Copier</button></div>
+        </div>
+        <div class="field">
+          <div class="field-name">Introduction</div>
+          <div class="code-block" id="giftintro">Un cadeau photo, c'est personnel, mémorable et facile à commander en ligne.
+
+Que ce soit pour un anniversaire, une fête des mères ou un mariage, PICON vous aide à transformer vos souvenirs en cadeaux uniques — livrés à domicile à Lomé et dans tout le Togo.<button class="copy-btn" onclick="cp('giftintro')">Copier</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-gmb" class="panel">
+    <div class="section">
+      <div class="section-label">Description Google Business (750 car. max)</div>
+      <div class="field">
+        <div class="code-block" id="gmbdesc">PICON est votre laboratoire photo en ligne au Togo. Commandez vos impressions photo directement depuis votre smartphone et recevez-les à domicile, où que vous soyez à Lomé.
+
+✔ Tirages photo de qualité professionnelle
+✔ Commande 100% en ligne, sans déplacement
+✔ Livraison rapide à domicile à Lomé et dans les grandes villes du Togo
+✔ Formats disponibles : 10x15, 13x18, poster, photo encadrée
+
+Transformez vos souvenirs numériques en souvenirs réels. Vos photos méritent d'être imprimées.<button class="copy-btn" onclick="cp('gmbdesc')">Copier</button></div>
+        <div class="char-count">~480 caractères utilisés sur 750</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-label">Optimisations à appliquer dans le tableau de bord GMB</div>
+      <div class="insight"><i class="ti ti-category" aria-hidden="true"></i><div><strong>Catégorie principale :</strong> Laboratoire photo<br><span style="color:var(--color-text-secondary);font-size:12px;">Catégories secondaires à ajouter : Service d'impression, Boutique en ligne</span></div></div>
+      <div class="insight"><i class="ti ti-clock" aria-hidden="true"></i><div><strong>Horaires :</strong> Vérifier et mettre à jour tous les jours, inclure les jours fériés togolais<br><span style="color:var(--color-text-secondary);font-size:12px;">Activer "Commande en ligne disponible 24h/24" si applicable</span></div></div>
+      <div class="insight"><i class="ti ti-link" aria-hidden="true"></i><div><strong>Lien principal :</strong> photopicon.com<br><span style="color:var(--color-text-secondary);font-size:12px;">Ajouter un lien de rendez-vous ou commande directe si disponible</span></div></div>
+      <div class="insight"><i class="ti ti-photo" aria-hidden="true"></i><div><strong>Photos :</strong> Ajouter minimum 10 photos — produits imprimés, interface app, packaging livraison, équipe<br><span style="color:var(--color-text-secondary);font-size:12px;">Format conseillé : 1080x1080 px, nommage : "impression-photo-lome-picon.jpg"</span></div></div>
+      <div class="insight"><i class="ti ti-star" aria-hidden="true"></i><div><strong>Avis clients :</strong> Mettre en place un QR code de redirection vers la fiche Google<br><span style="color:var(--color-text-secondary);font-size:12px;">Répondre à chaque avis sous 48h, même négatifs — signal fort pour l'algorithme local</span></div></div>
+    </div>
+
+    <div class="section">
+      <div class="section-label">Posts Google Business — 3 modèles prêts à publier</div>
+      <div class="field">
+        <div class="field-name">Post 1 — Offre / Service</div>
+        <div class="code-block" id="post1">📸 Vos photos méritent d'exister en dehors de votre téléphone.
+
+Commandez vos tirages photo depuis votre smartphone, recevez-les chez vous à Lomé.
+
+👉 Commandez sur photopicon.com<button class="copy-btn" onclick="cp('post1')">Copier</button></div>
+      </div>
+      <div class="field">
+        <div class="field-name">Post 2 — Engagement / Émotion</div>
+        <div class="code-block" id="post2">Combien de souvenirs dormez-vous dans votre galerie ?
+
+Un tirage photo, c'est un souvenir qu'on touche, qu'on offre, qu'on garde.
+
+PICON imprime et livre vos photos directement chez vous au Togo. 🇹🇬<button class="copy-btn" onclick="cp('post2')">Copier</button></div>
+      </div>
+      <div class="field">
+        <div class="field-name">Post 3 — Cadeau</div>
+        <div class="code-block" id="post3">Vous cherchez un cadeau original à Lomé ?
+
+Une photo imprimée reste bien plus longtemps qu'un message.
+
+Offrez un tirage encadré ou un album photo avec PICON — livraison à domicile partout au Togo.
+👉 photopicon.com<button class="copy-btn" onclick="cp('post3')">Copier</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function showTab(id) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+  document.getElementById('tab-' + id).classList.add('active');
+}
+function cp(id) {
+  const el = document.getElementById(id);
+  const btn = el.querySelector('.copy-btn');
+  const text = el.childNodes[0].textContent.trim();
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = '✓ Copié';
+    setTimeout(() => btn.textContent = 'Copier', 1500);
+  });
+}
+</script>

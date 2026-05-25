@@ -618,22 +618,46 @@ const Testimonials = () => {
 };
 
 const PricingSection = () => {
-  const pricingData = [
-    { size: "9 x 13", price: "300 F" },
-    { size: "10 x 15", price: "300 F" },
-    { size: "13 x 18", price: "500 F" },
-    { size: "15 x 21", price: "700 F" },
-    { size: "20 x 25", price: "1500 F" },
-    { size: "20 x 30", price: "2000 F" },
-    { size: "24 x 30", price: "3000 F" },
-    { size: "30 x 40", price: "5000 F" },
-    { size: "30 x 45", price: "6000 F" },
-    { size: "30 x 90", price: "8000 F" },
-    { size: "40 x 50", price: "10000 F" },
-    { size: "40 x 60", price: "13000 F" },
-    { size: "50 x 60", price: "15000 F" },
-    { size: "60 x 90", price: "18000 F" },
-    { size: "60 x 120", price: "25000 F" },
+  const pricingGroups: {
+    label: string;
+    variant: "standard" | "frame";
+    items: { size: string; price: string }[];
+  }[] = [
+    {
+      label: "Tirages standard",
+      variant: "standard",
+      items: [
+        { size: "9 x 13", price: "300 F" },
+        { size: "10 x 15", price: "300 F" },
+        { size: "13 x 18", price: "300 F" },
+        { size: "15 x 21", price: "500 F" },
+      ],
+    },
+    {
+      label: "Cadre photo : 2000 F",
+      variant: "frame",
+      items: [
+        { size: "24 x 30", price: "1000 F" },
+        { size: "20 x 25", price: "1000 F" },
+        { size: "20 x 30", price: "1000 F" },
+      ],
+    },
+    {
+      label: "Cadre photo : 3000 F",
+      variant: "frame",
+      items: [
+        { size: "30 x 40", price: "1200 F" },
+        { size: "30 x 45", price: "1200 F" },
+      ],
+    },
+    {
+      label: "Cadre photo : 12500 F",
+      variant: "frame",
+      items: [
+        { size: "50 x 60", price: "3000 F" },
+        { size: "40 x 50", price: "2500 F" },
+      ],
+    },
   ];
 
   return (
@@ -654,32 +678,62 @@ const PricingSection = () => {
           </motion.div>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {pricingData.map((item, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, scale: 0.9 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.05 }}
-              whileHover={{ scale: 1.05, y: -5 }}
-              className="bg-white dark:bg-slate-800 p-8 rounded-3xl border border-blue-100 dark:border-blue-900/20 shadow-xl shadow-blue-100/20 flex flex-col sm:flex-row justify-between items-center gap-6 group cursor-pointer text-center sm:text-left"
-            >
-              <div className="flex flex-col sm:flex-row items-center gap-4">
-                <div className="w-12 h-12 bg-blue-50 dark:bg-blue-900/30 rounded-xl flex items-center justify-center text-blue-600 dark:text-blue-400 font-bold group-hover:bg-blue-600 group-hover:text-white transition-colors">
-                  <ImageIcon className="w-5 h-5" />
+        <div className="grid md:grid-cols-2 gap-8 lg:gap-10">
+          {pricingGroups.map((group, groupIndex) => {
+            const isFrame = group.variant === "frame";
+            return (
+              <motion.div
+                key={group.label}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: groupIndex * 0.08 }}
+                whileHover={{ y: -4 }}
+                className="flex flex-col rounded-[2rem] overflow-hidden border border-blue-100/80 dark:border-slate-700 bg-white dark:bg-slate-800 shadow-xl shadow-blue-200/30 dark:shadow-none ring-1 ring-blue-50 dark:ring-slate-700"
+              >
+                <div
+                  className={`py-4 px-6 text-center shrink-0 ${
+                    isFrame
+                      ? "bg-gradient-to-r from-orange-400 via-orange-500 to-orange-400 text-slate-900"
+                      : "bg-gradient-to-r from-blue-500 via-blue-600 to-blue-500 text-white"
+                  }`}
+                >
+                  <p className="text-sm md:text-base font-black tracking-tight">{group.label}</p>
                 </div>
-                <div>
-                  <p className="text-xs font-bold uppercase tracking-widest text-slate-400 mb-1">Dimension</p>
-                  <p className="text-xl font-black text-blue-950 dark:text-white">{item.size}</p>
+
+                <div className="divide-y divide-blue-100/80 dark:divide-slate-700 flex-1">
+                  {group.items.map((item, rowIndex) => (
+                    <div
+                      key={item.size}
+                      className={`flex items-center justify-between gap-4 px-5 py-4 sm:px-6 sm:py-5 transition-colors ${
+                        rowIndex % 2 === 0
+                          ? "bg-white dark:bg-slate-800"
+                          : "bg-blue-50/40 dark:bg-slate-800/80"
+                      } hover:bg-blue-50 dark:hover:bg-slate-700/50`}
+                    >
+                      <div className="flex items-center gap-3 min-w-0">
+                        <div className="w-10 h-10 shrink-0 bg-blue-50 dark:bg-blue-900/40 rounded-xl flex items-center justify-center text-blue-600 dark:text-blue-400">
+                          <ImageIcon className="w-4 h-4" />
+                        </div>
+                        <div className="min-w-0">
+                          <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400 leading-none mb-1">
+                            Dimension
+                          </p>
+                          <p className="text-lg font-black text-blue-950 dark:text-white truncate">{item.size}</p>
+                        </div>
+                      </div>
+                      <div className="text-right shrink-0 pl-2">
+                        <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400 leading-none mb-1">
+                          Prix
+                        </p>
+                        <p className="text-xl sm:text-2xl font-black text-orange-500">{item.price}</p>
+                      </div>
+                    </div>
+                  ))}
                 </div>
-              </div>
-              <div className="sm:text-right">
-                <p className="text-xs font-bold uppercase tracking-widest text-slate-400 mb-1">Prix</p>
-                <p className="text-2xl font-black text-orange-500">{item.price}</p>
-              </div>
-            </motion.div>
-          ))}
+              </motion.div>
+            );
+          })}
         </div>
 
         <motion.div
