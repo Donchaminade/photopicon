@@ -42,7 +42,7 @@ export default function Confidentialite({ onBackToHome }: ConfidentialiteProps) 
       id: "rights",
       icon: <RefreshCw className="w-6 h-6 text-orange-500" />,
       title: "6. Vos Droits & Contrôle",
-      content: "Conformément aux réglementations relatives à la protection des données personnelles, vous disposez d'un droit permanent d'accès, de rectification, de limitation et de suppression complète des données vous concernant. Vous pouvez à tout moment exercer ces droits en contactant notre délégué à la protection des données par e-mail ou via notre service client. Nous nous engageons à traiter vos requêtes sous 48 heures ouvrées."
+      content: "Conformément aux réglementations relatives à la protection des données personnelles, vous disposez d'un droit permanent d'accès, de rectification, de limitation et de suppression complète des données vous concernant. Vous pouvez à tout moment exercer ces droits en contactant notre délégué à la protection des données par e-mail ou via notre service client. Pour demander la suppression de votre compte Picon (com.photopicon.app) ou de certaines données sans fermer le compte, utilisez la page dédiée https://www.photopicon.com/deleteaccount. Nous nous engageons à traiter vos requêtes sous 48 heures ouvrées."
     },
     {
       id: "contact",

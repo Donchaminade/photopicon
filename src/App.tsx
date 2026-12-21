@@ -3,6 +3,8 @@ import { Camera, Image as ImageIcon, Smartphone, Zap, CheckCircle2, ChevronRight
 import React, { useState, useEffect, useRef, FormEvent } from "react";
 import CGUCGV from "./CGUCGV";
 import Confidentialite from "./Confidentialite";
+import DeleteAccount from "./DeleteAccount";
+import { pageFromPath, pathForPage, type Page } from "./routing";
 
 // Components
 const SplashScreen = ({ onComplete }: { onComplete: () => void, key?: string }) => {
@@ -99,8 +101,8 @@ const Navbar = ({
 }: {
   darkMode: boolean;
   toggleDarkMode: () => void;
-  currentPage: 'home' | 'cgu_cgv' | 'confidentialite';
-  setCurrentPage: (page: 'home' | 'cgu_cgv' | 'confidentialite') => void;
+  currentPage: Page;
+  setCurrentPage: (page: Page) => void;
 }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -113,8 +115,11 @@ const Navbar = ({
 
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, targetId: string) => {
     e.preventDefault();
-    setCurrentPage('home');
     setMobileMenuOpen(false);
+    if (currentPage !== "home") {
+      setCurrentPage("home");
+    }
+    window.history.replaceState({ page: "home" }, "", pathForPage("home", targetId));
     setTimeout(() => {
       const el = document.getElementById(targetId);
       if (el) {
@@ -953,8 +958,8 @@ const Footer = ({
   currentPage,
   setCurrentPage
 }: {
-  currentPage: 'home' | 'cgu_cgv' | 'confidentialite';
-  setCurrentPage: (page: 'home' | 'cgu_cgv' | 'confidentialite') => void;
+  currentPage: Page;
+  setCurrentPage: (page: Page) => void;
 }) => {
   const handleLogoClick = () => {
     setCurrentPage('home');
@@ -963,13 +968,22 @@ const Footer = ({
 
   const handleAnchorClick = (e: React.MouseEvent<HTMLAnchorElement | HTMLButtonElement>, targetId: string) => {
     e.preventDefault();
-    setCurrentPage('home');
+    if (currentPage !== "home") {
+      setCurrentPage("home");
+    }
+    window.history.replaceState({ page: "home" }, "", pathForPage("home", targetId));
     setTimeout(() => {
       const el = document.getElementById(targetId);
       if (el) {
         el.scrollIntoView({ behavior: 'smooth' });
       }
     }, currentPage === 'home' ? 0 : 150);
+  };
+
+  const handleLegalClick = (e: React.MouseEvent<HTMLAnchorElement>, page: Page) => {
+    e.preventDefault();
+    setCurrentPage(page);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
@@ -1004,8 +1018,9 @@ const Footer = ({
             <ul className="flex flex-col gap-4 text-sm text-slate-600 dark:text-slate-400 font-medium">
               <li><a href="#contact" onClick={(e) => handleAnchorClick(e, "contact")} className="hover:text-black dark:hover:text-white">Aide & Contact</a></li>
               {/* <li><a href="#" className="hover:text-black dark:hover:text-white">Suivi de commande</a></li> */}
-              <li><button onClick={() => { setCurrentPage('cgu_cgv'); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="hover:text-black dark:hover:text-white transition-colors cursor-pointer text-left w-full">CGU / CGV</button></li>
-              <li><button onClick={() => { setCurrentPage('confidentialite'); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="hover:text-black dark:hover:text-white transition-colors cursor-pointer text-left w-full">Confidentialité</button></li>
+              <li><a href="/cgu-cgv" onClick={(e) => handleLegalClick(e, "cgu_cgv")} className="hover:text-black dark:hover:text-white transition-colors">CGU / CGV</a></li>
+              <li><a href="/politique-de-confidentialite" onClick={(e) => handleLegalClick(e, "confidentialite")} className="hover:text-black dark:hover:text-white transition-colors">Confidentialité</a></li>
+              <li><a href="/deleteaccount" onClick={(e) => handleLegalClick(e, "deleteaccount")} className="hover:text-black dark:hover:text-white transition-colors">Suppression de compte</a></li>
             </ul>
           </div>
         </div>
@@ -1018,16 +1033,50 @@ const Footer = ({
   );
 };
 
+const PAGE_TITLES: Record<Page, string> = {
+  home: "PICON - Laboratoire Digital au Togo",
+  cgu_cgv: "CGU / CGV | PICON",
+  confidentialite: "Politique de confidentialité | PICON",
+  deleteaccount: "Suppression de compte et des données | PICON",
+};
+
 export default function App() {
-  const [loading, setLoading] = useState(true);
-  const [currentPage, setCurrentPage] = useState<'home' | 'cgu_cgv' | 'confidentialite'>('home');
+  const [currentPage, setCurrentPageState] = useState<Page>(() =>
+    typeof window !== "undefined" ? pageFromPath(window.location.pathname) : "home"
+  );
+  const [loading, setLoading] = useState(() => {
+    if (typeof window === "undefined") return true;
+    return pageFromPath(window.location.pathname) === "home";
+  });
+
+  const setCurrentPage = (page: Page) => {
+    setCurrentPageState(page);
+    const nextPath = pathForPage(page);
+    const currentPath = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+    if (currentPath !== nextPath) {
+      window.history.pushState({ page }, "", nextPath);
+    }
+  };
 
   useEffect(() => {
+    const onPopState = () => {
+      setCurrentPageState(pageFromPath(window.location.pathname));
+    };
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, []);
+
+  useEffect(() => {
+    document.title = PAGE_TITLES[currentPage];
+  }, [currentPage]);
+
+  useEffect(() => {
+    if (!loading) return;
     const timer = setTimeout(() => {
       setLoading(false);
     }, 3500); // Cinematic duration
     return () => clearTimeout(timer);
-  }, []);
+  }, [loading]);
 
   const [darkMode, setDarkMode] = useState(() => {
     if (typeof window !== "undefined") {
@@ -1222,6 +1271,10 @@ export default function App() {
 
         {currentPage === 'confidentialite' && (
           <Confidentialite key="confidentialite" onBackToHome={() => setCurrentPage('home')} />
+        )}
+
+        {currentPage === 'deleteaccount' && (
+          <DeleteAccount key="deleteaccount" onBackToHome={() => setCurrentPage('home')} />
         )}
       </AnimatePresence>
 
