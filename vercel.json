@@ -1,0 +1,11 @@
+{
+  "rewrites": [
+    { "source": "/deleteaccount", "destination": "/index.html" },
+    { "source": "/deleteaccount/", "destination": "/index.html" },
+    { "source": "/cgu-cgv", "destination": "/index.html" },
+    { "source": "/cgu-cgv/", "destination": "/index.html" },
+    { "source": "/politique-de-confidentialite", "destination": "/index.html" },
+    { "source": "/politique-de-confidentialite/", "destination": "/index.html" },
+    { "source": "/((?!.*\\.).*)", "destination": "/index.html" }
+  ]
+}
